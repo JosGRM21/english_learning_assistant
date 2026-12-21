@@ -1,0 +1,65 @@
+import React, { useEffect } from 'react';
+import { X } from 'lucide-react';
+
+export interface DrawerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title: string;
+  subtitle?: string;
+  widthClass?: string;
+  children: React.ReactNode;
+}
+
+export function Drawer({
+  isOpen,
+  onClose,
+  title,
+  subtitle,
+  widthClass = 'max-w-md',
+  children,
+}: DrawerProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-[#111827]/30 dark:bg-black/60 backdrop-blur-[1px]"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        className={`w-full ${widthClass} h-full bg-white dark:bg-[#151A25] border-l border-[#E5E8EF] dark:border-[#242C3D] shadow-[-8px_0_24px_rgba(15,23,42,0.08)] dark:shadow-[-8px_0_32px_rgba(0,0,0,0.45)] flex flex-col`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="px-5 py-4 border-b border-[#E5E8EF] dark:border-[#242C3D] flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-[15px] font-semibold text-[#111827] dark:text-[#F1F5F9]">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-[12.5px] text-[#4B5563] dark:text-[#94A3B8] mt-0.5">{subtitle}</p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar panel"
+            className="p-1.5 rounded-[8px] text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9] hover:bg-[#EEF1F6] dark:hover:bg-[#1C2230] transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" strokeWidth={1.5} />
+          </button>
+        </div>
+        <div className="p-5 overflow-y-auto flex-1">{children}</div>
+      </div>
+    </div>
+  );
+}

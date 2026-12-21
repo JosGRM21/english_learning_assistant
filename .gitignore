@@ -1,0 +1,43 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Tauri Rust build artifacts
+src-tauri/target/
+# Downloaded ONNX Runtime binary (fetched via scripts/setup-onnxruntime.ps1 or CI)
+# src-tauri/onnxruntime.dll
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Tauri updater manifests generated locally
+latest*.json
+
+# Cache, reports and tools
+scripts/.cache/
+.obsidian/
+docs/.obsidian/
+evals/reports/runs/

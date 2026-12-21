@@ -1,0 +1,13 @@
+English G2P & Kokoro-82M Phoneme Vocabulary Attribution
+-------------------------------------------------------
+
+1. misaki - https://github.com/hexgrad/misaki
+   Licensed under the Apache License, Version 2.0.
+   The English pronunciation dictionaries (assets/en_us.tsv.gz, assets/en_gb.tsv.gz,
+   assets/en_us_verb.tsv, assets/en_gb_verb.tsv) are derived from misaki's
+   us_gold/us_silver and gb_gold/gb_silver data, initially packaged in kokoro-micro
+   (https://github.com/DavidValin/kokoro-micro, Apache-2.0).
+
+2. Kokoro-82M - https://huggingface.co/hexgrad/Kokoro-82M
+   Licensed under the Apache License, Version 2.0.
+   The phoneme vocabulary table in vocab.rs matches Kokoro-82M v1.0 config.json.
