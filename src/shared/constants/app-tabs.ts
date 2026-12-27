@@ -14,21 +14,23 @@ import type { AppTab, NavigationPayload, SettingsSection } from '@/core/types/na
 
 export type { AppTab, NavigationPayload, SettingsSection };
 
+export type AppTabSection = 'PRIMARY' | 'PRACTICE' | 'TRACKING' | 'SYSTEM';
+
 export interface AppTabDefinition {
   id: AppTab;
   label: string;
   icon: LucideIcon;
-  section: 'DAILY' | 'SYSTEM';
+  section: AppTabSection;
 }
 
 export const APP_TABS: AppTabDefinition[] = [
-  { id: 'home', label: 'Inicio', icon: Home, section: 'DAILY' },
-  { id: 'study_plan', label: 'Plan de Estudio', icon: CalendarDays, section: 'DAILY' },
-  { id: 'vocab_srs', label: 'Vocabulario y Repaso', icon: Layers, section: 'DAILY' },
-  { id: 'writing', label: 'Escritura', icon: PenLine, section: 'DAILY' },
-  { id: 'error_correction', label: 'Corrección de Errores', icon: CheckCircle2, section: 'DAILY' },
-  { id: 'oral', label: 'Práctica Oral', icon: Mic, section: 'DAILY' },
-  { id: 'analytics', label: 'Progreso', icon: BarChart3, section: 'DAILY' },
+  { id: 'home', label: 'Inicio', icon: Home, section: 'PRIMARY' },
+  { id: 'vocab_srs', label: 'Vocabulario y Repaso', icon: Layers, section: 'PRACTICE' },
+  { id: 'writing', label: 'Escritura', icon: PenLine, section: 'PRACTICE' },
+  { id: 'error_correction', label: 'Corrección de Errores', icon: CheckCircle2, section: 'PRACTICE' },
+  { id: 'oral', label: 'Práctica Oral', icon: Mic, section: 'PRACTICE' },
+  { id: 'study_plan', label: 'Plan de Estudio', icon: CalendarDays, section: 'TRACKING' },
+  { id: 'analytics', label: 'Progreso', icon: BarChart3, section: 'TRACKING' },
   { id: 'settings', label: 'Configuración', icon: Settings, section: 'SYSTEM' },
   { id: 'about', label: 'Acerca de', icon: Info, section: 'SYSTEM' },
 ];

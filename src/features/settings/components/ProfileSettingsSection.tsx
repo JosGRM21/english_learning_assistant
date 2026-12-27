@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Volume2 } from 'lucide-react';
+import { Check, ChevronDown, Volume2 } from 'lucide-react';
 import type { AccentPreference, CefrLevel, LearningFocus } from '@/core/types/profile';
 import { getVoiceForAccent } from '@/infrastructure/audio/AudioService';
 import { useAudio, useProfile } from '@/shared/hooks/useAppContexts';
@@ -78,46 +78,64 @@ export function ProfileSettingsSection() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-[12.5px] font-medium mb-1">Nivel actual aproximado</label>
-            <select
-              value={currentCefr}
-              onChange={(e) => setCurrentCefr(e.target.value as CefrLevel)}
-              className={fieldClass}
-            >
-              {(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as CefrLevel[]).map((l) => (
-                <option key={l} value={l}>
-                  {l}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                value={currentCefr}
+                onChange={(e) => setCurrentCefr(e.target.value as CefrLevel)}
+                className={`${fieldClass} appearance-none pr-8 cursor-pointer`}
+              >
+                {(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as CefrLevel[]).map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+                strokeWidth={1.75}
+              />
+            </div>
           </div>
 
           <div>
             <label className="block text-[12.5px] font-medium mb-1">Meta de nivel</label>
-            <select
-              value={targetCefr}
-              onChange={(e) => setTargetCefr(e.target.value as CefrLevel)}
-              className={fieldClass}
-            >
-              {(['A2', 'B1', 'B2', 'C1', 'C2'] as CefrLevel[]).map((l) => (
-                <option key={l} value={l}>
-                  {l}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                value={targetCefr}
+                onChange={(e) => setTargetCefr(e.target.value as CefrLevel)}
+                className={`${fieldClass} appearance-none pr-8 cursor-pointer`}
+              >
+                {(['A2', 'B1', 'B2', 'C1', 'C2'] as CefrLevel[]).map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+                strokeWidth={1.75}
+              />
+            </div>
           </div>
 
           <div>
             <label className="block text-[12.5px] font-medium mb-1">Enfoque principal</label>
-            <select
-              value={learningFocus}
-              onChange={(e) => setLearningFocus(e.target.value as LearningFocus)}
-              className={fieldClass}
-            >
-              <option value="CONVERSATION">Conversación diaria</option>
-              <option value="GENERAL">Inglés general</option>
-              <option value="WORK_TECH">Trabajo y tecnología</option>
-              <option value="EXAM">Preparación de examen</option>
-            </select>
+            <div className="relative">
+              <select
+                value={learningFocus}
+                onChange={(e) => setLearningFocus(e.target.value as LearningFocus)}
+                className={`${fieldClass} appearance-none pr-8 cursor-pointer`}
+              >
+                <option value="CONVERSATION">Conversación diaria</option>
+                <option value="GENERAL">Inglés general</option>
+                <option value="WORK_TECH">Trabajo y tecnología</option>
+                <option value="EXAM">Preparación de examen</option>
+              </select>
+              <ChevronDown
+                className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+                strokeWidth={1.75}
+              />
+            </div>
           </div>
         </div>
       </Card>
@@ -210,14 +228,20 @@ export function ProfileSettingsSection() {
 
           <div>
             <label className="block text-[12.5px] font-medium mb-1">Acento de audio</label>
-            <select
-              value={accent}
-              onChange={(e) => setAccent(e.target.value as AccentPreference)}
-              className={fieldClass}
-            >
-              <option value="US">Estados Unidos (US)</option>
-              <option value="UK">Reino Unido (UK)</option>
-            </select>
+            <div className="relative">
+              <select
+                value={accent}
+                onChange={(e) => setAccent(e.target.value as AccentPreference)}
+                className={`${fieldClass} appearance-none pr-8 cursor-pointer`}
+              >
+                <option value="US">Estados Unidos (US)</option>
+                <option value="UK">Reino Unido (UK)</option>
+              </select>
+              <ChevronDown
+                className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+                strokeWidth={1.75}
+              />
+            </div>
           </div>
         </div>
 

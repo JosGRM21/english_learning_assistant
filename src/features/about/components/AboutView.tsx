@@ -52,7 +52,7 @@ export function AboutView() {
       <Card padding="lg">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-[12px] bg-[#4F46E5] dark:bg-[#6366F1] text-white flex items-center justify-center font-bold text-[16px] shrink-0">
+            <div className="w-12 h-12 rounded-[12px] bg-[#4F46E5] text-white flex items-center justify-center font-bold text-[16px] shrink-0">
               EN
             </div>
             <div className="space-y-1">

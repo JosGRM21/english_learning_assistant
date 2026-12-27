@@ -11,7 +11,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg-canvas: #F8F9FB;
   --bg-sidebar: #F3F5F9;
   --bg-surface: #FFFFFF;
@@ -35,17 +35,32 @@
   --text-primary: #F1F5F9;
   --text-secondary: #CBD5E1;
   --text-muted: #94A3B8;
-  --accent-primary: #6366F1;
-  --accent-hover: #818CF8;
+  --accent-primary: #4F46E5;
+  --accent-hover: #554DF0;
   --accent-soft: rgba(99, 102, 241, 0.16);
 }
 
-html.dark input[type="time"]::-webkit-calendar-picker-indicator,
-html.dark input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator:hover,
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
 .dark input[type="time"]::-webkit-calendar-picker-indicator,
 .dark input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(1) brightness(1.2) !important;
   cursor: pointer;
+  opacity: 0.85;
+}
+
+.dark input[type="time"]::-webkit-calendar-picker-indicator:hover,
+.dark input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
 }
 
 body {

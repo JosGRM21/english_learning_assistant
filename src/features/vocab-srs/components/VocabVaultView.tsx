@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookMarked, Plus, Search } from 'lucide-react';
+import { BookMarked, ChevronDown, Plus, Search } from 'lucide-react';
 import { MASTERY_STATUS_LABELS, type MasteryStatus, type VocabWithExamples } from '@/core/types/vocab';
 import { Card } from '@/shared/ui/Card';
 import { Button } from '@/shared/ui/Button';
@@ -52,18 +52,24 @@ export function VocabVaultView({
         </div>
 
         <div className="flex items-center gap-2">
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value as MasteryStatus | 'ALL')}
-            className="h-9 px-3 rounded-[8px] border border-[#E5E8EF] dark:border-[#242C3D] bg-[#F8F9FB] dark:bg-[#1C2230] text-[13px] text-[#111827] dark:text-[#F1F5F9]"
-          >
-            <option value="ALL">Todos los estados ({items.length})</option>
-            {(Object.keys(MASTERY_STATUS_LABELS) as MasteryStatus[]).map((st) => (
-              <option key={st} value={st}>
-                {MASTERY_STATUS_LABELS[st]}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value as MasteryStatus | 'ALL')}
+              className="appearance-none h-9 pl-3 pr-8 rounded-[8px] border border-[#E5E8EF] dark:border-[#242C3D] bg-[#F8F9FB] dark:bg-[#1C2230] text-[13px] text-[#111827] dark:text-[#F1F5F9] cursor-pointer"
+            >
+              <option value="ALL">Todos los estados ({items.length})</option>
+              {(Object.keys(MASTERY_STATUS_LABELS) as MasteryStatus[]).map((st) => (
+                <option key={st} value={st}>
+                  {MASTERY_STATUS_LABELS[st]}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+              strokeWidth={1.75}
+            />
+          </div>
 
           <Button
             size="sm"
@@ -93,7 +99,7 @@ export function VocabVaultView({
           }
         />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
           {filtered.map((item) => (
             <VocabItemCard key={item.id} item={item} onDelete={onDelete} />
           ))}

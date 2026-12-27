@@ -275,7 +275,7 @@ export function AnalyticsView() {
                 {errCounts.verifying}
               </p>
               <p className="inline-flex items-start gap-1.5 text-[12px] text-[#64748B] dark:text-[#94A3B8] leading-snug">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#6366F1] shrink-0 mt-[5px]" aria-hidden="true" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5] shrink-0 mt-[5px]" aria-hidden="true" />
                 <span>Comprobando al escribir</span>
               </p>
             </div>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Layers } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Layers } from 'lucide-react';
 import { FsrsScheduler } from '@/core/srs/FsrsScheduler';
 import { SrsQueueBuilder } from '@/core/srs/SrsQueueBuilder';
 import { SrsSessionEngine } from '@/core/srs/SrsSessionEngine';
@@ -183,17 +183,23 @@ export function VocabSrsHubView({
         />
 
         {subTab === 'review' && (
-          <select
-            aria-label="Modo de repaso"
-            value={modalityOverride}
-            onChange={(e) => setModalityOverride(e.target.value as ReviewModality)}
-            className="h-9 px-3 rounded-[8px] border border-[#E5E8EF] dark:border-[#242C3D] bg-white dark:bg-[#151A25] text-[12.5px] text-[#4B5563] dark:text-[#CBD5E1]"
-          >
-            <option value="AUTO">Modo: Automático</option>
-            <option value="CONTEXT">Modo: En contexto</option>
-            <option value="AUDIO_FIRST">Modo: Solo audio</option>
-            <option value="CLOZE">Modo: Completar</option>
-          </select>
+          <div className="relative">
+            <select
+              aria-label="Modo de repaso"
+              value={modalityOverride}
+              onChange={(e) => setModalityOverride(e.target.value as ReviewModality)}
+              className="appearance-none h-9 pl-3 pr-8 rounded-[8px] border border-[#E5E8EF] dark:border-[#242C3D] bg-white dark:bg-[#151A25] text-[12.5px] text-[#4B5563] dark:text-[#CBD5E1] cursor-pointer"
+            >
+              <option value="AUTO">Modo: Automático</option>
+              <option value="CONTEXT">Modo: En contexto</option>
+              <option value="AUDIO_FIRST">Modo: Solo audio</option>
+              <option value="CLOZE">Modo: Completar</option>
+            </select>
+            <ChevronDown
+              className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+              strokeWidth={1.75}
+            />
+          </div>
         )}
       </div>
 

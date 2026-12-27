@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { KeyRound, Plus, Trash2 } from 'lucide-react';
+import { ChevronDown, KeyRound, Plus, Trash2 } from 'lucide-react';
 import { useAiGateway } from '@/shared/hooks/useAppContexts';
 import type { ApiKeyQuotaSummary, ReasoningLevel } from '@/core/types/ai';
 import { Card } from '@/shared/ui/Card';
@@ -104,18 +104,24 @@ export function AiModelsSettingsSection() {
                   </div>
                 </button>
                 <div className="flex items-center gap-1.5">
-                  <select
-                    aria-label={`Nivel de razonamiento para ${m.label}`}
-                    value={m.reasoningLevel ?? ''}
-                    onChange={(e) => handleReasoningChange(m.id, e.target.value)}
-                    onClick={(e) => e.stopPropagation()}
-                    className="h-7 px-2 rounded-[6px] border border-[#E5E8EF] dark:border-[#252B3B] bg-white dark:bg-[#131620] text-[11.5px] text-[#4B5563] dark:text-[#CBD5E1] cursor-pointer"
-                  >
-                    <option value="">Por defecto</option>
-                    <option value="LOW">Bajo</option>
-                    <option value="MEDIUM">Mediano</option>
-                    <option value="HIGH">Alto</option>
-                  </select>
+                  <div className="relative">
+                    <select
+                      aria-label={`Nivel de razonamiento para ${m.label}`}
+                      value={m.reasoningLevel ?? ''}
+                      onChange={(e) => handleReasoningChange(m.id, e.target.value)}
+                      onClick={(e) => e.stopPropagation()}
+                      className="appearance-none h-7 pl-2.5 pr-7 rounded-[6px] border border-[#E5E8EF] dark:border-[#252B3B] bg-white dark:bg-[#131620] text-[11.5px] text-[#4B5563] dark:text-[#CBD5E1] cursor-pointer"
+                    >
+                      <option value="">Por defecto</option>
+                      <option value="LOW">Bajo</option>
+                      <option value="MEDIUM">Mediano</option>
+                      <option value="HIGH">Alto</option>
+                    </select>
+                    <ChevronDown
+                      className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] pointer-events-none absolute right-2 top-1/2 -translate-y-1/2"
+                      strokeWidth={1.75}
+                    />
+                  </div>
                   {modelCatalog.length > 1 && (
                     <button
                       type="button"
@@ -150,17 +156,23 @@ export function AiModelsSettingsSection() {
             placeholder="Límite/día"
             className="h-9 px-3 rounded-[8px] border border-[#E5E8EF] dark:border-[#252B3B] bg-[#F8F9FB] dark:bg-[#131620] text-[12.5px] tabular-nums"
           />
-          <select
-            aria-label="Nivel de razonamiento del nuevo modelo"
-            value={newModelReasoning}
-            onChange={(e) => setNewModelReasoning(e.target.value as ReasoningLevel | '')}
-            className="h-9 px-2.5 rounded-[8px] border border-[#E5E8EF] dark:border-[#252B3B] bg-[#F8F9FB] dark:bg-[#131620] text-[12.5px]"
-          >
-            <option value="">Razonamiento: defecto</option>
-            <option value="LOW">Bajo</option>
-            <option value="MEDIUM">Mediano</option>
-            <option value="HIGH">Alto</option>
-          </select>
+          <div className="relative">
+            <select
+              aria-label="Nivel de razonamiento del nuevo modelo"
+              value={newModelReasoning}
+              onChange={(e) => setNewModelReasoning(e.target.value as ReasoningLevel | '')}
+              className="w-full appearance-none h-9 pl-2.5 pr-8 rounded-[8px] border border-[#E5E8EF] dark:border-[#252B3B] bg-[#F8F9FB] dark:bg-[#131620] text-[12.5px] cursor-pointer"
+            >
+              <option value="">Razonamiento: defecto</option>
+              <option value="LOW">Bajo</option>
+              <option value="MEDIUM">Mediano</option>
+              <option value="HIGH">Alto</option>
+            </select>
+            <ChevronDown
+              className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+              strokeWidth={1.75}
+            />
+          </div>
           <Button type="submit" size="sm" variant="secondary" iconLeft={<Plus className="w-3.5 h-3.5" />}>
             Añadir modelo
           </Button>

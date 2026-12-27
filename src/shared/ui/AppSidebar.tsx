@@ -31,9 +31,18 @@ export function AppSidebar({
   reviewBadgeCount = 0,
   inboxBadgeCount = 0,
 }: AppSidebarProps) {
-  const dailyTabs = APP_TABS.filter((t) => t.section === 'DAILY');
+  const primaryTabs = APP_TABS.filter((t) => t.section === 'PRIMARY');
+  const practiceTabs = APP_TABS.filter((t) => t.section === 'PRACTICE');
+  const trackingTabs = APP_TABS.filter((t) => t.section === 'TRACKING');
   const systemTabs = APP_TABS.filter((t) => t.section === 'SYSTEM');
   const shortcutLabel = getQuickCaptureShortcutLabel();
+
+  const renderSectionDivider = () => (
+    <div
+      aria-hidden="true"
+      className="mx-2 my-2 border-t border-[#E5E8EF] dark:border-[#242C3D]"
+    />
+  );
 
   const renderNavButton = (tab: (typeof APP_TABS)[number]) => {
     const Icon = tab.icon;
@@ -90,16 +99,16 @@ export function AppSidebar({
         isCollapsed ? 'w-[72px]' : 'w-[248px]'
       }`}
     >
-      <div>
+      <div className="flex-1 flex flex-col min-h-0">
         {/* Brand + Collapse */}
         <div
-          className={`h-14 flex items-center border-b border-[#E5E8EF] dark:border-[#242C3D] ${
+          className={`h-14 shrink-0 flex items-center border-b border-[#E5E8EF] dark:border-[#242C3D] ${
             isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
           }`}
         >
           {!isCollapsed && (
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-[8px] bg-[#4F46E5] dark:bg-[#6366F1] text-white flex items-center justify-center font-semibold text-[12px] shrink-0">
+              <div className="w-7 h-7 rounded-[8px] bg-[#4F46E5] text-white flex items-center justify-center font-semibold text-[12px] shrink-0">
                 EN
               </div>
               <span className="font-semibold text-[13.5px] text-[#111827] dark:text-[#F1F5F9] truncate">
@@ -123,7 +132,7 @@ export function AppSidebar({
         </div>
 
         {/* Top Quick Capture trigger with shortcut badge */}
-        <div className="px-3 pt-3.5 pb-1">
+        <div className="px-3 pt-3.5 pb-1 shrink-0">
           <button
             type="button"
             onClick={onOpenQuickCapture}
@@ -144,21 +153,41 @@ export function AppSidebar({
           </button>
         </div>
 
-        {/* Daily Study Navigation */}
-        <div className="px-3 pt-4 space-y-1">
-          {!isCollapsed && (
-            <p className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-[#94A3B8]">
-              Tu ruta diaria
-            </p>
-          )}
-          {dailyTabs.map(renderNavButton)}
-        </div>
+        {/* Primary Entry + Grouped Navigation */}
+        <nav aria-label="Navegación principal" className="px-3 pt-3 pb-4 overflow-y-auto">
+          {/* Primary (Inicio) */}
+          <div className="space-y-0.5">{primaryTabs.map(renderNavButton)}</div>
+
+          {/* Práctica diaria */}
+          <div className="mt-4 space-y-0.5">
+            {isCollapsed ? (
+              renderSectionDivider()
+            ) : (
+              <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+                Práctica diaria
+              </p>
+            )}
+            {practiceTabs.map(renderNavButton)}
+          </div>
+
+          {/* Plan y progreso */}
+          <div className="mt-4 space-y-0.5">
+            {isCollapsed ? (
+              renderSectionDivider()
+            ) : (
+              <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+                Plan y progreso
+              </p>
+            )}
+            {trackingTabs.map(renderNavButton)}
+          </div>
+        </nav>
       </div>
 
       {/* System Footer */}
-      <div className="px-3 py-3 border-t border-[#E5E8EF] dark:border-[#252B3B] space-y-1">
+      <div className="px-3 py-3 border-t border-[#E5E8EF] dark:border-[#252B3B] space-y-0.5 shrink-0">
         {!isCollapsed && (
-          <p className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-[#94A3B8]">
+          <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#94A3B8]">
             Sistema
           </p>
         )}

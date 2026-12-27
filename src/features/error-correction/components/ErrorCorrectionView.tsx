@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Play, Plus, RefreshCw } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ChevronDown, Play, Plus, RefreshCw } from 'lucide-react';
 import {
   ErrorMasteryModel,
   ErrorSessionBuilder,
@@ -374,17 +374,23 @@ export function ErrorCorrectionView() {
 
           <div>
             <label className="block text-[12.5px] font-medium mb-1">Área</label>
-            <select
-              value={categoryCode}
-              onChange={(e) => setCategoryCode(e.target.value as ErrorCategoryCode)}
-              className="w-full h-9 px-2.5 rounded-[8px] border border-[#E5E8EF] dark:border-[#242C3D] bg-[#F8F9FB] dark:bg-[#1C2230] text-[13px] text-[#111827] dark:text-[#F1F5F9]"
-            >
-              {(Object.keys(ERROR_CATEGORY_LABELS_ES) as ErrorCategoryCode[]).map((c) => (
-                <option key={c} value={c}>
-                  {ERROR_CATEGORY_LABELS_ES[c]}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                value={categoryCode}
+                onChange={(e) => setCategoryCode(e.target.value as ErrorCategoryCode)}
+                className="w-full appearance-none h-9 pl-2.5 pr-8 rounded-[8px] border border-[#E5E8EF] dark:border-[#242C3D] bg-[#F8F9FB] dark:bg-[#1C2230] text-[13px] text-[#111827] dark:text-[#F1F5F9] cursor-pointer"
+              >
+                {(Object.keys(ERROR_CATEGORY_LABELS_ES) as ErrorCategoryCode[]).map((c) => (
+                  <option key={c} value={c}>
+                    {ERROR_CATEGORY_LABELS_ES[c]}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+                strokeWidth={1.75}
+              />
+            </div>
           </div>
 
           <div>
